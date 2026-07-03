@@ -1,0 +1,4 @@
+interface:
+  display_name: "Self-hosting n8n"
+  short_description: "Déployer n8n en production"
+  default_prompt: "Utilise $n8n-self-hosting pour un déploiement n8n Docker/Caddy avancé."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Patterns workflow n8n"
+  short_description: "Structurer des workflows n8n"
+  default_prompt: "Utilise $n8n-workflow-patterns pour choisir l'architecture d'un workflow n8n."

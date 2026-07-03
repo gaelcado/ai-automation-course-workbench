@@ -1,6 +1,6 @@
 ---
 name: setup-projet-automatisation
-description: Initialiser et piloter le setup agent-driven de ce dépôt public d'automatisation IA. Utiliser quand l'utilisateur ouvre le dépôt pour la première fois, veut configurer son contexte local USER.md, choisir entre local/VPS/serveur maison/serveur existant, préparer Codex ou Claude à guider l'installation, vérifier les symlinks AGENTS/CLAUDE/skills, lancer la checklist de setup, ou nettoyer et condenser le contexte en fin de setup sans secrets.
+description: Initialiser et piloter le setup agent-driven de ce dépôt public d'automatisation IA. Utiliser quand l'utilisateur ouvre le dépôt pour la première fois, veut configurer son contexte local USER.md, choisir entre local/VPS/serveur maison/serveur existant, préparer Codex ou Claude à guider l'installation, vérifier le packaging AGENTS/CLAUDE/skills, lancer la checklist de setup, ou nettoyer et condenser le contexte en fin de setup sans secrets.
 ---
 
 # Setup projet automatisation
@@ -25,17 +25,17 @@ Skill d'entrée du dépôt. Guider l'utilisateur et son agent depuis "j'ouvre le
    - point de départ : local seulement, VPS, serveur maison, serveur existant, ou "je ne sais pas".
 6. Identifier le chemin : local seulement, VPS, serveur maison, serveur existant, ou à confirmer.
 7. Charger seulement la doc utile :
-   - `docs/06-chemin-local.md` pour local seulement.
-   - `docs/00-checklist-setup-agentique.md` pour chemin serveur.
-   - `docs/01-choisir-son-serveur.md` si le choix local/VPS/maison/existant est flou.
-   - `docs/07-cycle-de-vie-du-contexte.md` pour mise à jour, changement de chemin ou cleanup.
+   - `docs/00-orientation.md` pour router la suite.
+   - `docs/01-installer-tester-environnement.md` pour local, VPS, serveur maison ou serveur existant.
+   - `docs/02-contexte-cleanup.md` pour mise à jour, changement de chemin, transition ou cleanup.
+   - `docs/04-creer-ameliorer-automatisations.md` si l'utilisateur passe à l'automatisation.
 8. Après accord utilisateur, créer ou réparer le contexte local :
 
    ```bash
    .agents/skills/setup-projet-automatisation/scripts/setup_contexte_projet.sh --apply
    ```
 
-9. Mettre à jour `USER.md` uniquement avec l'état durable confirmé, sans secret.
+9. Mettre à jour `USER.md` uniquement avec l'état durable confirmé, sans secret. Si une ancienne hypothèse est remplacée, retirer l'ancien état actif et le noter brièvement dans `Contexte à oublier ou archiver`.
 10. Si une machine Linux doit être installée, passer à `$installer-serveur-automatisation`.
 11. En fin de setup, lancer le cleanup de contrôle :
 
@@ -68,11 +68,12 @@ Skill d'entrée du dépôt. Guider l'utilisateur et son agent depuis "j'ouvre le
 Le setup est terminé seulement quand :
 
 - `USER.md` existe localement ou l'utilisateur a choisi de ne pas le créer ;
+- le mode de contexte actif est clair : `decouverte`, `setup-environnement`, `serveur-valide`, `automation-design`, `automation-test`, `activation-prudente` ou `archive` ;
 - le chemin actuel est noté : local, VPS, serveur maison ou serveur existant ;
 - le prochain checkpoint est explicite ;
 - les automatisations actives ont un mode test/mock, des validations humaines, des cas limites et des actions interdites explicites quand ces informations sont connues ;
 - les pistes abandonnées sont supprimées, condensées ou listées dans `Contexte à oublier ou archiver` ;
 - `git status --short` ne montre pas de contexte personnel suivi par git ;
-- les symlinks `CLAUDE.md` et `.claude/skills` sont présents ou le choix de ne pas les réparer est noté.
+- `CLAUDE.md` et `.claude/skills` sont des fichiers/dossiers réels synchronisés pour Claude, ou le choix de ne pas les réparer est noté.
 
 Si l'utilisateur veut repartir de zéro ou revenir à l'état upstream, utiliser `$reset-projet-automatisation`.

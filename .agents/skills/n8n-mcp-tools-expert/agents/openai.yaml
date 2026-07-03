@@ -1,0 +1,4 @@
+interface:
+  display_name: "Outils n8n MCP"
+  short_description: "Choisir les bons outils n8n MCP"
+  default_prompt: "Utilise $n8n-mcp-tools-expert pour choisir les bons outils n8n MCP et leurs paramètres."

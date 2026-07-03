@@ -2,6 +2,10 @@
 .env
 .env.*
 !.env.example
+!.agents/skills/n8n-self-hosting/assets/.env.single.example
+!.agents/skills/n8n-self-hosting/assets/.env.queue.example
+!.claude/skills/n8n-self-hosting/assets/.env.single.example
+!.claude/skills/n8n-self-hosting/assets/.env.queue.example
 USER.md
 .context-local/
 .sessions-local/

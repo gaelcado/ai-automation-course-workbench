@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code JavaScript n8n"
+  short_description: "Ecrire du JavaScript pour n8n"
+  default_prompt: "Utilise $n8n-code-javascript pour écrire ou corriger un Code node JavaScript dans n8n."

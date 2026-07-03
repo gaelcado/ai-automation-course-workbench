@@ -52,7 +52,7 @@ Ce glossaire donne des définitions courtes. L'agent doit y renvoyer quand un mo
 
 **Service** : programme lancé et surveillé en arrière-plan, par exemple n8n.
 
-**Timer systemd** : déclencheur planifié pour lancer une tâche à intervalles réguliers.
+**Timer systemd** : déclencheur planifié géré par systemd. Il est souvent plus lisible que cron sur un serveur, car il donne un statut et des logs via systemd.
 
 **Logs** : traces d'exécution utiles pour comprendre ce qui s'est passé.
 
@@ -96,7 +96,15 @@ Ce glossaire donne des définitions courtes. L'agent doit y renvoyer quand un mo
 
 **Node n8n** : bloc dans un workflow n8n.
 
+**n8n-mcp** : serveur MCP tiers qui permet à un agent de chercher des nodes, lire des schémas, créer, modifier, valider ou inspecter des workflows n8n. Il est optionnel pour apprendre n8n, mais utile pour piloter n8n depuis un agent.
+
+**Pack de skills n8n** : ensemble de skills embarquées dans ce dépôt pour guider l'agent sur les patterns n8n, expressions, configuration de nodes, validation, erreurs, fichiers, sous-workflows et AI Agents.
+
 **Webhook** : URL qui déclenche une automatisation quand elle reçoit une requête.
+
+**Déclencheur** : événement qui démarre une automatisation : clic manuel, horaire, webhook, formulaire, message, nouveau fichier, nouveau mail, appel d'un autre workflow ou autre signal. Voir `docs/05-n8n-patterns-templates.md`.
+
+**Listener** : programme ou workflow qui reste à l'écoute d'un événement, par exemple un dossier, une boîte mail, une queue ou un webhook.
 
 **Cron** : système de planification historique sur Unix/Linux.
 
@@ -140,11 +148,19 @@ Ce glossaire donne des définitions courtes. L'agent doit y renvoyer quand un mo
 
 **Skill de reset** : skill qui encadre une remise à zéro du dépôt avec garde-fous. Ici : `$reset-projet-automatisation`.
 
+**Skill routeur** : skill qui ne fait pas tout lui-même, mais choisit quelle skill spécialisée charger. Ici, `$using-n8n-mcp-skills` route vers les skills n8n adaptées.
+
+**grill-with-docs** : variante de challenge de brief qui pose des questions comme `grill-me`, tout en documentant le vocabulaire dans `CONTEXT.md` et certaines décisions dans des ADR.
+
+**CONTEXT.md** : glossaire local du projet. Il sert à stabiliser les termes métier, pas à stocker des secrets ni une spécification complète.
+
+**ADR** : Architecture Decision Record. Petite note dans `docs/adr/` qui explique une décision durable, difficile à inverser ou surprenante sans contexte.
+
 **Context repo** : dépôt qui contient les règles, docs et scripts dont l'agent a besoin pour agir correctement.
 
 **AGENTS.md** : fichier d'instructions durable injecté par Codex et d'autres harnesses compatibles pour comprendre les règles du projet.
 
-**CLAUDE.md** : fichier de contexte utilisé par Claude Code. Ici, c'est un lien vers `AGENTS.md` pour éviter deux versions divergentes.
+**CLAUDE.md** : fichier de contexte utilisé par Claude Code. Ici, c'est une copie réelle de `AGENTS.md` pour que le packaging Claude fonctionne sans lien symbolique.
 
 **USER.example.md** : modèle versionné du carnet de bord utilisateur. Il sert à créer un `USER.md` local sans partir d'une page vide.
 
@@ -154,4 +170,4 @@ Ce glossaire donne des définitions courtes. L'agent doit y renvoyer quand un mo
 
 **.agents/skills** : emplacement principal des skills maintenues dans ce dépôt.
 
-**.claude/skills** : emplacement projet lu par Claude Code pour les skills. Ici, c'est un lien vers `.agents/skills`.
+**.claude/skills** : emplacement projet lu par Claude Code pour les skills. Ici, c'est un package réel généré depuis `.agents/skills`, sans métadonnées OpenAI inutiles, pour que les packages Claude contiennent les dossiers de skills.

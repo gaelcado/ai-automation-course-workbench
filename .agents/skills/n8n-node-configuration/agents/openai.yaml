@@ -1,0 +1,4 @@
+interface:
+  display_name: "Configuration n8n"
+  short_description: "Configurer les nodes n8n fiables"
+  default_prompt: "Utilise $n8n-node-configuration pour configurer un node n8n avec son schéma réel."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sous-workflows n8n"
+  short_description: "Composer des workflows n8n"
+  default_prompt: "Utilise $n8n-subworkflows pour extraire ou concevoir des sous-workflows réutilisables."

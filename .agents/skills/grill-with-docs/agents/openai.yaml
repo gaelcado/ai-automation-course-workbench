@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grill With Docs"
+  short_description: "Challenger et documenter mieux"
+  default_prompt: "Utilise $grill-with-docs pour challenger ce plan tout en documentant le vocabulaire et les ADR utiles."

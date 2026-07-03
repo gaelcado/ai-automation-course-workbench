@@ -1,0 +1,4 @@
+interface:
+  display_name: "Router n8n MCP"
+  short_description: "Orienter les skills n8n MCP"
+  default_prompt: "Utilise $using-n8n-mcp-skills avant de construire, modifier ou valider un workflow n8n."

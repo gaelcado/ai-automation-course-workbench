@@ -1,0 +1,4 @@
+interface:
+  display_name: "Erreurs n8n"
+  short_description: "Rendre les erreurs n8n visibles"
+  default_prompt: "Utilise $n8n-error-handling pour concevoir les erreurs, retries et réponses d'un workflow n8n."

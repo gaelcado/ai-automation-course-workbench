@@ -79,7 +79,7 @@ Ne traiter ni Codex ni Claude comme simple bonus. Choisir le chemin selon la mac
 ## Références à charger au besoin
 
 - `../../../.agents/skills/setup-projet-automatisation/SKILL.md` : setup projet si le chemin utilisateur ou le contexte local ne sont pas encore clairs.
-- `../../../docs/07-cycle-de-vie-du-contexte.md` : création, mise à jour, condensation et pruning du contexte local.
+- `../../../docs/02-contexte-cleanup.md` : création, mise à jour, transition, condensation et pruning du contexte local.
 - `../../../USER.example.md` : modèle de carnet local quand `USER.md` n'existe pas.
 - `../../../USER.md` : carnet de bord local à lire et mettre à jour sans secrets, s'il existe.
 - `../../../docs/glossaire.md` : définitions françaises pour vulgariser sans perdre la précision.

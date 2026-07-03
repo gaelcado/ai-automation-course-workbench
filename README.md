@@ -1,91 +1,92 @@
 # Serveur d'automatisation IA
 
-Ce dépôt est un contexte de travail pour construire votre environnement d'automatisation avec un agent local comme Codex ou Claude.
+Ce dépôt est un contexte de travail pour construire un environnement d'automatisation avec un agent local comme Codex ou Claude.
 
-Il sert à guider l'agent dans le bon ordre :
-
-```text
-comprendre votre besoin -> choisir local ou serveur -> établir l'accès -> installer les briques -> authentifier sans fuite -> créer une première automatisation -> faire évoluer le contexte
-```
-
-L'objectif n'est pas de tout rendre magique. L'objectif est de rendre chaque étape lisible : ce qui tourne sur votre ordinateur, ce qui tourne sur un serveur, ce qui doit rester privé, et ce que l'IA peut réellement faire à votre place.
-
-## Comment utiliser ce dépôt
-
-Ouvrez ce dossier avec Codex, Claude ou un autre agent de code, puis donnez-lui ce prompt de départ :
+Il guide deux axes :
 
 ```text
-Utilise $setup-projet-automatisation dans ce dépôt.
-
-Commence par comprendre mon objectif, mon niveau, et mon point de départ : local seulement, VPS, serveur maison, ou serveur déjà existant.
-
-Guide-moi étape par étape. Dis toujours où lancer les commandes : ordinateur local ou serveur. Ne me demande jamais de coller un secret dans le chat.
-
-Crée ou mets à jour mon contexte local, puis fais le cleanup de fin de setup quand le chemin est clair.
+installer et tester un environnement -> créer, améliorer et activer des automatisations
 ```
 
-Si vous préparez une automatisation importante, demandez d'abord à votre agent de passer en mode planification. Vous pouvez aussi lui demander d'utiliser la skill `grill-me` pour challenger le brief avant de construire.
+L'objectif est de rendre chaque étape lisible : ce qui tourne sur votre ordinateur, ce qui tourne sur un serveur, ce qui doit rester privé, et ce que l'IA peut réellement faire à votre place.
 
-Si vous partez d'une fiche cas d'usage, ne la traitez pas comme une recette. Utilisez-la pour remplir le mini brief de [docs/05-creer-des-automatisations.md](docs/05-creer-des-automatisations.md), puis construisez une première version en données fictives ou locales avant de connecter les vrais comptes.
+## Démarrage rapide
 
-## Choisir son chemin
+Ouvrez ce dossier avec Codex, Claude ou un autre agent, puis donnez-lui :
 
-Le dépôt supporte quatre départs fréquents :
+```text
+Utilise ce dépôt comme contexte.
+Commence par README.md, AGENTS.md et docs/00-orientation.md.
+Puis utilise $setup-projet-automatisation pour comprendre mon objectif, mon niveau, mon point de départ et créer ou nettoyer USER.md sans secret.
+```
 
-- **Local seulement** : vous voulez apprendre, prototyper ou lancer des automatisations manuelles sans serveur allumé en continu.
-- **VPS** : vous louez une petite machine Linux accessible en SSH.
-- **Serveur maison** : vous utilisez une machine chez vous, souvent derrière une box Internet.
-- **Serveur existant** : vous avez déjà une machine Linux et vous voulez la rendre proprement utilisable.
+Le dépôt est organisé pour que l'agent découvre progressivement :
 
-Pour choisir, commencez par [docs/01-choisir-son-serveur.md](docs/01-choisir-son-serveur.md). Si vous ne voulez pas de serveur pour l'instant, utilisez [docs/06-chemin-local.md](docs/06-chemin-local.md).
+```text
+AGENTS.md -> docs/00-orientation.md -> skills -> références profondes
+```
 
-## Parcours recommandé
+## Les deux axes
 
-1. Lire cette page.
-2. Invoquer `$setup-projet-automatisation`.
-3. Laisser l'agent créer `USER.md` depuis [USER.example.md](USER.example.md) si nécessaire.
-4. Suivre le chemin choisi : local, VPS, serveur maison ou serveur existant.
-5. Invoquer `$installer-serveur-automatisation` quand une machine Linux est prête.
-6. Créer une première automatisation minimale avec [docs/05-creer-des-automatisations.md](docs/05-creer-des-automatisations.md).
-7. Nettoyer le contexte en fin de phase avec `$setup-projet-automatisation`.
+### Installer et tester un environnement
 
-Le vocabulaire technique est expliqué dans [docs/glossaire.md](docs/glossaire.md).
+Utilisez cet axe pour choisir local/VPS/serveur maison/serveur existant, établir SSH, installer n8n, ouvrir un tunnel, vérifier les services et authentifier sans fuite de secrets.
 
-## Ce que le dépôt garde en mémoire
+Point d'entrée : [docs/01-installer-tester-environnement.md](docs/01-installer-tester-environnement.md).
 
-`USER.md` est le carnet de bord local du projet. Il est créé depuis `USER.example.md` et ignoré par git. Il peut être modifié par vous ou par l'agent pour noter :
+Skills : `$setup-projet-automatisation`, puis `$installer-serveur-automatisation` si une machine Linux doit être préparée.
+
+### Créer et améliorer des automatisations
+
+Utilisez cet axe quand l'instance n8n est accessible, ou quand l'automatisation peut être prototypée localement. Le but : brief court, déclencheur choisi, mock/local, test, garde-fous, activation seulement après accord humain.
+
+Point d'entrée : [docs/04-creer-ameliorer-automatisations.md](docs/04-creer-ameliorer-automatisations.md).
+
+Docs utiles au moment voulu :
+
+- [docs/05-n8n-patterns-templates.md](docs/05-n8n-patterns-templates.md) pour déclencheurs, patterns et templates génériques.
+- [docs/06-cas-limites-sans-integration.md](docs/06-cas-limites-sans-integration.md) pour webapps, sites ou logiciels sans intégration propre.
+
+Skills : `$grill-me`, `$grill-with-docs`, `$using-n8n-mcp-skills`.
+
+## Contexte local
+
+`USER.md` est le carnet de bord local du projet. Il est créé depuis [USER.example.md](USER.example.md) et ignoré par git.
+
+Il peut noter :
 
 - votre niveau et vos préférences d'explication ;
+- le mode de contexte actuel ;
 - le chemin choisi : local, VPS, serveur maison ou serveur existant ;
-- les commandes validées ;
+- les preuves d'accès et commandes validées ;
 - les services installés ;
-- les méthodes d'authentification choisies ;
 - les automatisations en cours ;
-- les règles personnelles de sécurité.
+- les décisions encore vraies ;
+- ce qui doit être oublié ou archivé.
 
 N'y mettez jamais de clé API, token, mot de passe, clé SSH privée, secret OAuth ou cookie de session.
 
-Quand une piste devient obsolète, l'agent doit la supprimer, la condenser ou l'archiver localement au lieu de laisser plusieurs versions contradictoires dans le carnet.
+Quand une piste devient obsolète, l'agent doit la supprimer de l'état actif, la condenser ou l'archiver localement. Voir [docs/02-contexte-cleanup.md](docs/02-contexte-cleanup.md).
 
-Pour repartir de zéro, invoquez `$reset-projet-automatisation`. La skill propose deux chemins : conserver le contexte local ou l'effacer.
+Pour repartir de zéro, invoquez `$reset-projet-automatisation`.
 
 ## Règles de sécurité
 
-- Les secrets se saisissent dans un navigateur habituel, un flux device-code officiel, un CLI officiel ou l'interface n8n ouverte par tunnel SSH.
+- Les secrets se saisissent dans un navigateur habituel, un flux device-code officiel, un CLI officiel, un gestionnaire de secrets ou l'interface n8n.
 - n8n reste en `127.0.0.1` par défaut. On y accède via un tunnel, pas en l'exposant publiquement pour aller plus vite.
-- Les premières automatisations utilisent des données fictives ou locales.
+- Les premières automatisations utilisent des données fictives, locales ou anonymisées.
 - Toute action sensible doit prévoir une validation humaine : envoi externe, argent, suppression, données confidentielles, réputation.
 
-## Références principales
+## Documentation
 
-- [Checklist setup agentique](docs/00-checklist-setup-agentique.md)
-- [Choisir son serveur](docs/01-choisir-son-serveur.md)
-- [Installation guidée](docs/02-installation-guidee.md)
-- [Chemins Codex et Claude](docs/03-chemins-agentiques.md)
-- [Secrets et authentification](docs/04-secrets-authentification.md)
-- [Créer des automatisations](docs/05-creer-des-automatisations.md)
-- [Chemin local sans serveur](docs/06-chemin-local.md)
-- [Cycle de vie du contexte](docs/07-cycle-de-vie-du-contexte.md)
+- [Orientation progressive](docs/00-orientation.md)
+- [Installer et tester un environnement](docs/01-installer-tester-environnement.md)
+- [Contexte, cleanup et transitions](docs/02-contexte-cleanup.md)
+- [Agents et secrets](docs/03-agents-et-secrets.md)
+- [Créer et améliorer des automatisations](docs/04-creer-ameliorer-automatisations.md)
+- [n8n : déclencheurs, patterns et templates](docs/05-n8n-patterns-templates.md)
+- [Cas limites sans intégration propre](docs/06-cas-limites-sans-integration.md)
+- [Vérifications avant publication](docs/07-verifications-publication.md)
 - [Glossaire](docs/glossaire.md)
 
 ## Skills principales
@@ -93,5 +94,8 @@ Pour repartir de zéro, invoquez `$reset-projet-automatisation`. La skill propos
 - `$setup-projet-automatisation` : entrée du dépôt, choix du chemin, contexte local, cleanup.
 - `$installer-serveur-automatisation` : diagnostic et installation d'une machine Linux d'automatisation.
 - `$reset-projet-automatisation` : retour à l'upstream avec garde-fous.
-- `$grill-me` : challenge d'un brief d'automatisation avant construction.
+- `$grill-me` : challenge rapide d'un brief.
+- `$grill-with-docs` : challenge avec `CONTEXT.md` et ADR optionnelles.
 - `$find-skills` : découverte de skills complémentaires.
+- `$using-n8n-mcp-skills` : routeur du pack de skills n8n.
+- `$n8n-self-hosting` : déploiement production Docker/Caddy avancé, pas le chemin local par défaut.

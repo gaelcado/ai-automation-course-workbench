@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agents IA n8n"
+  short_description: "Concevoir des agents IA n8n"
+  default_prompt: "Utilise $n8n-agents pour concevoir un AI Agent, ses outils, sa mémoire ou sa sortie structurée."

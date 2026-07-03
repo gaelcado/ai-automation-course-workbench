@@ -12,10 +12,12 @@ Cette section doit rester courte. Elle remplace les anciens états quand le proj
 
 ```text
 Dernière mise à jour:
-Phase actuelle:
+Mode de contexte:
 Prochain checkpoint:
 Blocage principal:
 ```
+
+Modes possibles : `decouverte`, `setup-environnement`, `serveur-valide`, `automation-design`, `automation-test`, `activation-prudente`, `archive`.
 
 ## Profil
 
@@ -43,6 +45,19 @@ Options possibles pour l'agent : Codex, Claude, autre.
 
 Options possibles pour le chemin : local seulement, VPS, serveur maison, serveur existant.
 
+## Environnement actif
+
+Ne garder ici que l'environnement réellement utilisé maintenant. Si une hypothèse change, déplacer l'ancienne dans `Contexte à oublier ou archiver`.
+
+```text
+Machine active:
+Mode d'accès:
+n8n:
+URL locale ou tunnel:
+Preuve de fonctionnement:
+Dernier diagnostic:
+```
+
 ## Décisions actives
 
 Ne garder ici que les décisions encore vraies.
@@ -60,10 +75,12 @@ Date:
 GitHub CLI:
 Node/nvm:
 n8n:
+n8n-mcp:
 Codex CLI:
 Claude Code:
 systemd utilisateur:
 tunnel SSH:
+Pack skills n8n:
 ```
 
 ## Authentifications
@@ -82,30 +99,63 @@ Google/Microsoft/Airtable/Twilio/autre:
 
 Pour chaque automatisation, garder une fiche courte.
 
+À remplir dès le départ :
+
 ```text
 Nom:
 Objectif:
 Entrée:
-Rôle script:
-Rôle IA:
 Sortie:
 Validation humaine:
-Fréquence:
-Secrets nécessaires:
+Déclencheur:
 Mode test/mock:
-Cas limites:
 Actions interdites:
 Statut:
+```
+
+À compléter quand le workflow se précise :
+
+```text
+Rôle script:
+Rôle IA:
+Fréquence:
+Secrets nécessaires:
+Cas limites:
+Workflow n8n:
+Validation n8n:
+Activation:
+```
+
+Si `$grill-with-docs` a été utilisé, noter seulement l'état durable :
+
+```text
+CONTEXT.md:
+ADR créées:
+Termes métier stabilisés:
 ```
 
 ## Contexte à oublier ou archiver
 
 Utilisez cette section quand une ancienne piste est abandonnée. L'agent doit ensuite enlever ou condenser ce contexte dans les sections actives.
 
+Exemples : ancien serveur de test remplacé par le vrai VPS, chemin local remplacé par serveur, automatisation abandonnée, faux credential de test, hypothèse de fournisseur qui n'est plus vraie.
+
 ```text
 Élément obsolète:
 Pourquoi:
 Action: supprimer / condenser / garder en archive locale
+```
+
+## Transitions importantes
+
+Garder seulement les transitions qui expliquent l'état actuel. Quand cette section devient longue, condenser.
+
+```text
+Date:
+Ancien contexte:
+Nouveau contexte actif:
+Preuve:
+Ce qui a été supprimé de l'état actif:
 ```
 
 ## Règles personnelles

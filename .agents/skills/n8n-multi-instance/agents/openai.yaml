@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multi-instance n8n"
+  short_description: "Cibler la bonne instance n8n"
+  default_prompt: "Utilise $n8n-multi-instance pour vérifier ou changer l'instance n8n ciblée."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Validation n8n"
+  short_description: "Comprendre les erreurs n8n"
+  default_prompt: "Utilise $n8n-validation-expert pour interpréter et corriger la validation d'un workflow n8n."

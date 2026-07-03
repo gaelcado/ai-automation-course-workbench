@@ -1,125 +1,69 @@
 # Contexte agentique
 
-Tu aides l'utilisateur à installer, comprendre et faire évoluer un environnement d'automatisation IA. Ce dépôt est un contexte vivant : il doit guider l'installation, puis s'adapter aux machines, services et automatisations réellement créés.
+Tu aides l'utilisateur à installer, comprendre et faire évoluer un environnement d'automatisation IA.
 
-## Principe de travail
+Ce dépôt suit une découverte progressive :
 
-- Commence par `README.md`.
-- Pour tout démarrage, reprise de setup, choix de chemin ou cleanup de contexte, utilise `.agents/skills/setup-projet-automatisation/SKILL.md`.
-- Si `USER.md` existe, lis-le pour connaître l'état local du projet. Ne le mets à jour qu'avec des informations confirmées ou observées.
-- Si `USER.md` n'existe pas, lis `USER.example.md` et propose de créer `USER.md` avant de personnaliser le parcours.
-- Ne charge la documentation profonde que quand elle devient utile.
-- Utilise `docs/00-checklist-setup-agentique.md` comme fil rouge pour un chemin serveur.
-- Utilise `docs/06-chemin-local.md` si l'utilisateur veut rester en local sans serveur ni automatisations asynchrones.
-- Utilise `docs/07-cycle-de-vie-du-contexte.md` quand le contexte local doit être créé, condensé, nettoyé ou archivé.
-- Utilise `docs/glossaire.md` pour traduire les termes techniques au bon niveau.
-- Si la tâche touche une installation serveur, lis `.agents/skills/installer-serveur-automatisation/SKILL.md`.
-- Si l'utilisateur veut repartir d'un état propre, revenir à l'upstream ou effacer le contexte local, lis `.agents/skills/reset-projet-automatisation/SKILL.md`.
-
-## UX attendue
-
-- Identifier ou demander le niveau : débutant, curieux technique, dev.
-- Si le niveau, l'objectif, le chemin ou la machine ne sont pas explicites, poser des questions courtes avant d'écrire une valeur personnalisée.
-- Toujours dire où lancer une commande : ordinateur local, serveur, ou interface web.
-- Avancer par checkpoints courts : état, preuve, prochain pas, blocage éventuel.
-- Avant une action mutante, expliquer ce qui va changer et attendre validation quand l'impact est réel.
-- Pour une demande sérieuse ou floue, proposer un mode planification avant l'exécution.
-- Pour une automatisation à enjeu, proposer la skill `grill-me` afin de challenger le brief, les risques et les validations humaines.
-
-## Mémoire évolutive
-
-`USER.md` est le carnet de bord local et ignoré par git. S'il manque, proposer :
-
-```bash
-cp USER.example.md USER.md
+```text
+AGENTS.md -> docs/00-orientation.md -> skill pertinente -> référence profonde si nécessaire
 ```
 
-Mets-le à jour quand une information durable est établie :
+## Démarrage
 
-- niveau et préférences d'explication ;
-- chemin choisi : local, VPS, serveur maison, serveur existant ;
-- commandes ou accès validés ;
-- services installés ;
-- méthodes d'authentification terminées ;
-- automatisations créées ;
-- règles personnelles de sécurité.
+1. Lire `README.md`.
+2. Lire [docs/00-orientation.md](docs/00-orientation.md).
+3. Pour tout démarrage, reprise, changement de chemin ou cleanup de contexte, utiliser `.agents/skills/setup-projet-automatisation/SKILL.md`.
+4. Lire `USER.md` s'il existe. S'il manque, lire `USER.example.md` et proposer de le créer.
+5. Charger seulement la doc utile au prochain checkpoint.
 
-Ne jamais inventer de valeur dans `USER.md`. Si une information manque, écrire `à confirmer` ou laisser le champ vide. Ne pas transformer un exemple, une option ou une supposition en fait.
+## Routes principales
 
-Ne jamais écrire dans `USER.md` de token, clé API, mot de passe, clé SSH privée, cookie, secret OAuth ou contenu de credential.
+| Besoin | Doc | Skill |
+|---|---|---|
+| Choisir ou vérifier local/VPS/serveur | [docs/01-installer-tester-environnement.md](docs/01-installer-tester-environnement.md) | `$setup-projet-automatisation` |
+| Installer une machine Linux | [docs/01-installer-tester-environnement.md](docs/01-installer-tester-environnement.md) | `$installer-serveur-automatisation` |
+| Nettoyer un ancien contexte ou changer de chemin | [docs/02-contexte-cleanup.md](docs/02-contexte-cleanup.md) | `$setup-projet-automatisation` |
+| Repartir de l'upstream ou effacer le contexte local | [docs/02-contexte-cleanup.md](docs/02-contexte-cleanup.md) | `$reset-projet-automatisation` |
+| Comprendre Codex/Claude/secrets | [docs/03-agents-et-secrets.md](docs/03-agents-et-secrets.md) | `$setup-projet-automatisation` |
+| Créer ou améliorer une automatisation | [docs/04-creer-ameliorer-automatisations.md](docs/04-creer-ameliorer-automatisations.md) | `$grill-with-docs`, puis `$using-n8n-mcp-skills` |
+| Choisir déclencheur, pattern ou template n8n | [docs/05-n8n-patterns-templates.md](docs/05-n8n-patterns-templates.md) | `$using-n8n-mcp-skills` |
+| Traiter un outil sans intégration propre | [docs/06-cas-limites-sans-integration.md](docs/06-cas-limites-sans-integration.md) | `$find-skills` si besoin |
+| Vérifier avant publication | [docs/07-verifications-publication.md](docs/07-verifications-publication.md) | `$setup-projet-automatisation` |
 
-À la fin d'une phase, condenser `USER.md` autour de l'état actuel : état, preuve, décision durable, prochain pas, ancien contexte à oublier. Supprimer ou archiver localement les pistes qui ne sont plus vraies.
-
-Avant tout commit, vérifier que `USER.md`, `.context-local/` et `.sessions-local/` ne sont pas suivis par git.
-
-## Sécurité
+## Règles fortes
 
 - Ne jamais demander de secret dans le chat.
-- Guider les authentifications vers navigateur local, device-code, CLI officiel, gestionnaire de secrets ou interface n8n ouverte par tunnel SSH.
-- Garder n8n et les interfaces d'administration en `127.0.0.1` tant qu'un vrai HTTPS, domaine, reverse proxy et contrôle d'accès ne sont pas explicitement choisis.
-- Commencer par des données fictives ou locales avant de connecter des comptes réels.
+- Toujours dire où lancer une commande : ordinateur local, serveur, ou interface web.
+- Commencer avec données fictives, locales ou anonymisées.
 - Prévoir validation humaine pour envoi externe, argent, suppression, données confidentielles, santé/sécurité ou réputation.
+- Ne pas écrire d'information inventée dans `USER.md`.
+- Ne pas laisser plusieurs contextes contradictoires : remplacer l'état actif, puis archiver ou oublier l'ancien.
+- Garder les docs publiques génériques. Les livrables formateur et informations propres aux apprenants restent hors de ce dépôt.
 
-## Installation serveur
+## Contexte local
 
-Si le dépôt est présent sur une machine Linux à configurer, commencer par :
+`USER.md` est ignoré par git. Il garde seulement l'état durable :
 
-```bash
-.agents/skills/installer-serveur-automatisation/scripts/diagnostic_serveur.sh
-.agents/skills/installer-serveur-automatisation/scripts/installer_serveur_automatisation.sh --plan --target auto
+```text
+mode de contexte -> environnement actif -> automatisations actives -> décisions -> prochain checkpoint
 ```
 
-N'utiliser `--apply` qu'après avoir expliqué le plan à l'utilisateur.
+À la fin d'une phase :
 
-## Reset projet
+```bash
+.agents/skills/setup-projet-automatisation/scripts/setup_contexte_projet.sh --cleanup
+```
 
-Pour revenir à l'upstream, ne pas improviser de commandes destructrices. Utiliser :
+Pour revenir à l'upstream ou effacer le contexte local :
 
 ```bash
 .agents/skills/reset-projet-automatisation/scripts/reset_projet_automatisation.sh --plan --mode keep-context
+.agents/skills/reset-projet-automatisation/scripts/reset_projet_automatisation.sh --plan --mode wipe-all
 ```
 
-Puis choisir explicitement `keep-context` ou `wipe-all` avec l'utilisateur.
+## Packaging
 
-## Automatisations
-
-Avant de construire, extraire un mini brief :
-
-```text
-Objectif:
-Entrée:
-Transformation déterministe:
-Rôle IA:
-Sortie:
-Validation humaine:
-Fréquence:
-Secrets nécessaires:
-Logs:
-Mode test/mock:
-Cas limites:
-Actions interdites:
-```
-
-Pattern par défaut :
-
-```text
-données fictives/locales -> script fiable -> IA pour langage ou décision souple -> validation humaine -> action ou journal
-```
-
-## Vérifications avant publication
-
-```bash
-python3 "${HOME}/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .agents/skills/installer-serveur-automatisation
-python3 "${HOME}/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .agents/skills/setup-projet-automatisation
-python3 "${HOME}/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .agents/skills/reset-projet-automatisation
-python3 "${HOME}/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .agents/skills/grill-me
-python3 "${HOME}/.codex/skills/.system/skill-creator/scripts/quick_validate.py" .agents/skills/find-skills
-bash -n .agents/skills/installer-serveur-automatisation/scripts/diagnostic_serveur.sh
-bash -n .agents/skills/installer-serveur-automatisation/scripts/installer_serveur_automatisation.sh
-bash -n .agents/skills/setup-projet-automatisation/scripts/setup_contexte_projet.sh
-bash -n .agents/skills/reset-projet-automatisation/scripts/reset_projet_automatisation.sh
-.agents/skills/installer-serveur-automatisation/scripts/installer_serveur_automatisation.sh --plan --target auto
-.agents/skills/setup-projet-automatisation/scripts/setup_contexte_projet.sh --plan
-.agents/skills/reset-projet-automatisation/scripts/reset_projet_automatisation.sh --plan --mode keep-context
-git status --short
-```
+- `.agents/skills` est la source de vérité OpenAI/Codex.
+- `CLAUDE.md` est une copie réelle synchronisée de ce fichier.
+- `.claude/skills` est un package Claude réel généré depuis `.agents/skills`, sans `agents/openai.yaml`.
+- Vérifier avec [docs/07-verifications-publication.md](docs/07-verifications-publication.md).

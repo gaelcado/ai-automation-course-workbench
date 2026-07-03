@@ -1,0 +1,4 @@
+interface:
+  display_name: "Domain Modeling"
+  short_description: "Stabiliser le vocabulaire métier"
+  default_prompt: "Utilise $domain-modeling pour clarifier le vocabulaire métier et noter les décisions durables."

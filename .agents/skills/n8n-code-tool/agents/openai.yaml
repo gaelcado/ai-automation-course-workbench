@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Tool n8n"
+  short_description: "Coder un outil IA pour n8n"
+  default_prompt: "Utilise $n8n-code-tool pour écrire un Custom Code Tool appelé par un AI Agent n8n."

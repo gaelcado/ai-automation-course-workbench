@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Python n8n"
+  short_description: "Ecrire du Python dans n8n"
+  default_prompt: "Utilise $n8n-code-python pour écrire ou limiter correctement un Code node Python dans n8n."

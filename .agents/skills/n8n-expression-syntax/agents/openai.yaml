@@ -1,0 +1,4 @@
+interface:
+  display_name: "Expressions n8n"
+  short_description: "Ecrire des expressions n8n fiables"
+  default_prompt: "Utilise $n8n-expression-syntax pour écrire ou corriger des expressions n8n."

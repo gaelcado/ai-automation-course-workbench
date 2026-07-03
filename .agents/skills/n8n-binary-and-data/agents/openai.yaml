@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fichiers n8n"
+  short_description: "Gérer fichiers et données n8n"
+  default_prompt: "Utilise $n8n-binary-and-data pour manipuler fichiers, images, PDF ou données binaires dans n8n."

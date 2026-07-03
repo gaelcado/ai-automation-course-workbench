@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grilling"
+  short_description: "Questionner un plan en profondeur"
+  default_prompt: "Utilise $grilling pour me questionner en profondeur sur ce plan avant de construire."
