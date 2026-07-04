@@ -1,0 +1,56 @@
+{
+  "id": "cas-mails-plans-paiement",
+  "name": "Exemple - Mails et plans de paiement",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Template mock/local. Les decisions sont des propositions, jamais des envois automatiques. Ajouter une validation humaine avant tout mail externe.",
+        "height": 180,
+        "width": 360
+      },
+      "id": "a2d6f80f-a828-4e87-a1d1-a786a8b32a07",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-720, -80]
+    },
+    {
+      "parameters": {},
+      "id": "f75aaea3-3ba6-438e-8ace-78a2fb291dbd",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-280, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const requests = [\n  { id: 'mail-001', amount: 240, monthsRequested: 3, previousPlans: 0, daysLate: 4, vulnerable: false, text: 'Je demande un paiement en trois fois.' },\n  { id: 'mail-002', amount: 980, monthsRequested: 8, previousPlans: 2, daysLate: 32, vulnerable: false, text: 'Impossible de payer, je veux huit mois.' },\n  { id: 'mail-003', amount: 180, monthsRequested: 2, previousPlans: 0, daysLate: 10, vulnerable: true, text: 'Situation personnelle difficile, possible en deux fois ?' }\n];\nreturn requests.map(req => {\n  let decision = 'proposer_brouillon';\n  let reason = 'demande dans les regles simples';\n  if (req.vulnerable || req.amount > 500 || req.monthsRequested > 4 || req.previousPlans > 0 || req.daysLate > 30) {\n    decision = 'escalade_humaine';\n    reason = 'exception: montant, duree, historique, retard ou vulnerabilite';\n  }\n  return { json: { ...req, decision, reason, draftReply: decision === 'proposer_brouillon' ? `Bonjour, nous pouvons proposer un echeancier en ${req.monthsRequested} mensualites sous reserve de validation.` : 'Aucun envoi automatique. Preparer un resume pour revue humaine.' } };\n});"
+      },
+      "id": "e8e9f334-e8c6-46a8-ad33-9039d729356e",
+      "name": "Apply business rules",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(item => item.json);\nreturn [{ json: {\n  reportType: 'payment_plan_triage_mock',\n  generatedAt: new Date().toISOString(),\n  proposedDrafts: rows.filter(row => row.decision === 'proposer_brouillon'),\n  escalations: rows.filter(row => row.decision === 'escalade_humaine'),\n  auditLog: rows.map(row => ({ id: row.id, decision: row.decision, reason: row.reason })),\n  validation: 'Ne jamais envoyer les brouillons sans revue humaine et journal de regle appliquee.'\n}}];"
+      },
+      "id": "a865c474-6b45-4285-9170-96909cd02807",
+      "name": "Prepare review packet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [280, 120]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": { "main": [[{ "node": "Apply business rules", "type": "main", "index": 0 }]] },
+    "Apply business rules": { "main": [[{ "node": "Prepare review packet", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Europe/Paris" },
+  "versionId": "cas-mails-plans-paiement-v1",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}

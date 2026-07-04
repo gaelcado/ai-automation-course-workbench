@@ -86,8 +86,15 @@ Pour repartir de zéro, invoquez `$reset-projet-automatisation`.
 - [Créer et améliorer des automatisations](docs/04-creer-ameliorer-automatisations.md)
 - [n8n : déclencheurs, patterns et templates](docs/05-n8n-patterns-templates.md)
 - [Cas limites sans intégration propre](docs/06-cas-limites-sans-integration.md)
-- [Vérifications avant publication](docs/07-verifications-publication.md)
+- [Appels programmatiques d'agents](docs/08-appels-programmatiques-agents.md)
+- [Credentials et authentification](docs/09-credentials-authentification.md)
+- [Ressources agentiques externes](docs/10-ressources-agentiques-externes.md)
 - [Glossaire](docs/glossaire.md)
+
+## Templates importables
+
+- [templates/n8n](templates/n8n) contient des workflows n8n JSON originaux, inactifs par défaut, sans credentials.
+- [templates/n8n/exemples-generiques](templates/n8n/exemples-generiques) contient les templates mock/local anonymisés par famille de besoin.
 
 ## Skills principales
 
@@ -97,5 +104,7 @@ Pour repartir de zéro, invoquez `$reset-projet-automatisation`.
 - `$grill-me` : challenge rapide d'un brief.
 - `$grill-with-docs` : challenge avec `CONTEXT.md` et ADR optionnelles.
 - `$find-skills` : découverte de skills complémentaires.
+- `$cli-anything` : pointeur vers CLI-Anything pour créer ou améliorer un harness CLI.
+- `$graphify` : pointeur vers Graphify pour cartographier un corpus avant analyse.
 - `$using-n8n-mcp-skills` : routeur du pack de skills n8n.
 - `$n8n-self-hosting` : déploiement production Docker/Caddy avancé, pas le chemin local par défaut.

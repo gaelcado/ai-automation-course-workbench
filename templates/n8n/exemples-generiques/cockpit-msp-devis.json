@@ -1,0 +1,56 @@
+{
+  "id": "cas-cockpit-msp-devis",
+  "name": "Exemple - Cockpit MSP et brouillon devis",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Template mock/local. Remplacer les tableaux fictifs par exports CSV ou caches locaux avant toute integration PSA/RMM/CRM. Le devis reste un brouillon.",
+        "height": 180,
+        "width": 360
+      },
+      "id": "9c7586cc-2c5f-4767-b11a-0e648d14e1f0",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-720, -80]
+    },
+    {
+      "parameters": {},
+      "id": "d559b523-d605-4ff7-97f0-8c9c2a827b3a",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-280, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const clients = [{ id: 'c1', name: 'Client Exemple A', contract: 'standard' }, { id: 'c2', name: 'Client Exemple B', contract: 'premium' }];\nconst alerts = [{ clientId: 'c1', asset: 'NAS-01', issue: 'disque degrade', severity: 8 }, { clientId: 'c2', asset: 'PC-22', issue: 'stockage faible', severity: 4 }];\nconst products = [{ sku: 'DISK-4TB', label: 'Disque 4TB', price: 180 }, { sku: 'LABOR-1H', label: 'Main oeuvre 1h', price: 95 }];\nreturn alerts.map((alert, index) => {\n  const client = clients.find(c => c.id === alert.clientId);\n  const lines = alert.severity >= 7 ? [products[0], products[1]] : [products[1]];\n  return { json: {\n    id: `quote-${index + 1}`,\n    client,\n    alert,\n    attentionLevel: alert.severity >= 7 ? 'haute' : 'normale',\n    quoteDraft: {\n      title: `Intervention ${alert.asset}`,\n      lines,\n      total: lines.reduce((sum, line) => sum + line.price, 0)\n    },\n    validation: alert.severity >= 7 ? 'Appeler le client avant envoi devis' : 'Verifier le contrat avant envoi'\n  } };\n});"
+      },
+      "id": "86b9a16e-a480-4082-8ff7-6a17c6480816",
+      "name": "Join mock caches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const drafts = $input.all().map(item => item.json);\nreturn [{ json: {\n  reportType: 'msp_cockpit_quote_mock',\n  generatedAt: new Date().toISOString(),\n  attentionItems: drafts.filter(draft => draft.attentionLevel === 'haute'),\n  quoteDrafts: drafts,\n  validation: 'Comparer avec contrats et tarifs reels avant creation CRM, facture ou devis externe.'\n}}];"
+      },
+      "id": "d4963eb4-085a-43a4-a5e9-c17581957a63",
+      "name": "Prepare cockpit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [280, 120]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": { "main": [[{ "node": "Join mock caches", "type": "main", "index": 0 }]] },
+    "Join mock caches": { "main": [[{ "node": "Prepare cockpit", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Europe/Paris" },
+  "versionId": "cas-cockpit-msp-devis-v1",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}

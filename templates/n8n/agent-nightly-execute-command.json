@@ -1,0 +1,103 @@
+{
+  "id": "agent-nightly-execute-command",
+  "name": "Agent nightly - Execute Command",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Template pedagogique. Adaptez PROJECT_DIR, AGENT_HARNESS et PROMPT avant activation. Execute Command tourne dans l'environnement n8n: conteneur si n8n tourne en Docker, hote seulement si n8n tourne directement sur l'hote.",
+        "height": 180,
+        "width": 360
+      },
+      "id": "9e7b4d62-7af1-4f8f-89f9-3ebf1d2b35a1",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 2 * * *"
+            }
+          ]
+        }
+      },
+      "id": "6cbfa29a-5715-4784-85c4-246044798144",
+      "name": "Every night at 02:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -280,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "command": "PROJECT_DIR=/srv/atelier/projet AGENT_HARNESS=codex PROMPT='Analyse ce depot en lecture seule. Retourne les risques, les tests manquants et les prochaines actions. Ne modifie aucun fichier.' /usr/local/bin/agent-nightly",
+        "executeOnce": true
+      },
+      "id": "91a70e2d-d8e8-402d-bdc2-61b7e8d4a56b",
+      "name": "Run agent-nightly",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        0,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const run = $input.first().json;\nconst stdout = run.stdout || '';\nconst stderr = run.stderr || '';\nconst exitCode = run.exitCode ?? run.code ?? 0;\nreturn [{\n  json: {\n    ok: Number(exitCode) === 0,\n    harness: 'codex',\n    projectDir: '/srv/atelier/projet',\n    finishedAt: new Date().toISOString(),\n    exitCode,\n    stdoutPreview: stdout.slice(0, 4000),\n    stderrPreview: stderr.slice(0, 4000),\n    nextStep: Number(exitCode) === 0 ? 'Review the generated log or patch before any external action.' : 'Inspect stderr and journalctl for the agent-nightly service.'\n  }\n}];"
+      },
+      "id": "aa73963c-a47e-4cdb-98e1-0d328a5d8a78",
+      "name": "Prepare review summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        120
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every night at 02:30": {
+      "main": [
+        [
+          {
+            "node": "Run agent-nightly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run agent-nightly": {
+      "main": [
+        [
+          {
+            "node": "Prepare review summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "versionId": "8bf2a715-e8d7-4c8f-9c18-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Graphify"
+  short_description: "Pointer vers le skill Graphify"
+  default_prompt: "Utilise $graphify pour décider si Graphify convient et suivre le pointeur amont."

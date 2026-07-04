@@ -13,6 +13,10 @@ Cette page regroupe les choix Codex/Claude et les règles d'authentification. Le
 | n8n | orchestrer triggers, credentials, connecteurs, notifications | ne pas porter seul la logique critique |
 | scripts | valider, transformer, calculer, journaliser | tests et logs nécessaires |
 
+Pour les lancements non interactifs, nocturnes ou déclenchés par n8n, voir [08-appels-programmatiques-agents.md](08-appels-programmatiques-agents.md).
+
+Pour la mise en place, le stockage, la vérification et la révocation des credentials, voir [09-credentials-authentification.md](09-credentials-authentification.md).
+
 ## Secrets
 
 Ne jamais mettre dans un prompt :
@@ -40,17 +44,3 @@ Bons chemins :
 - Créer les credentials dans l'interface n8n.
 - Tester avec compte de test quand c'est possible.
 - Ne jamais recopier le secret OAuth dans `USER.md`, un prompt, ou un node Set.
-
-## Packaging Claude / OpenAI
-
-- `.agents/skills` est la source de vérité pour OpenAI/Codex.
-- `agents/openai.yaml` reste dans `.agents/skills`.
-- `.claude/skills` est un package réel généré depuis `.agents/skills`.
-- `.claude/skills` ne contient pas `agents/openai.yaml`.
-- `CLAUDE.md` est une copie réelle synchronisée de `AGENTS.md`, pas un lien symbolique.
-
-Vérifier :
-
-```bash
-.agents/skills/setup-projet-automatisation/scripts/setup_contexte_projet.sh --plan
-```

@@ -1,0 +1,56 @@
+{
+  "id": "cas-lab-multi-cas-matrice",
+  "name": "Exemple - Lab multi-exemples matrice",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Template mock/local pour choisir un exemple vitrine et produire une methode transferable. Remplacer les exemples fictifs par des besoins reels seulement dans un espace prive.",
+        "height": 180,
+        "width": 360
+      },
+      "id": "fb4f5f03-9147-44ea-a9f1-2e24e71a6d15",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-720, -80]
+    },
+    {
+      "parameters": {},
+      "id": "ba195a4d-49a0-442d-8d0b-7ce6a121c245",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-280, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cases = [\n  { id: 'email-triage', dataReady: 4, risk: 2, demoValue: 4, integrations: 3 },\n  { id: 'job-matching', dataReady: 3, risk: 2, demoValue: 5, integrations: 2 },\n  { id: 'document-extraction', dataReady: 2, risk: 3, demoValue: 4, integrations: 2 },\n  { id: 'dashboard-csv', dataReady: 5, risk: 1, demoValue: 3, integrations: 4 }\n];\nreturn cases.map(c => {\n  const score = c.dataReady * 3 + c.demoValue * 2 + c.integrations - c.risk * 2;\n  return { json: { ...c, score, recommendation: score >= 18 ? 'cas_vitrine' : score >= 12 ? 'prototype_possible' : 'attendre', reason: `data=${c.dataReady}, demo=${c.demoValue}, integrations=${c.integrations}, risk=${c.risk}` } };\n});"
+      },
+      "id": "91d22e26-93d7-406a-bfed-ee355136d41c",
+      "name": "Score candidate cases",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(item => item.json).sort((a, b) => b.score - a.score);\nconst winner = rows[0];\nreturn [{ json: {\n  reportType: 'multi_case_lab_matrix_mock',\n  generatedAt: new Date().toISOString(),\n  recommendedCase: winner,\n  matrix: rows,\n  transferableMethod: ['definir entree', 'mock local', 'score explicable', 'sortie lisible', 'validation humaine', 'activation progressive'],\n  validation: 'Choisir un seul exemple vitrine avant de multiplier les integrations.'\n}}];"
+      },
+      "id": "bcead5fa-5d64-4476-87af-8274feddf8c8",
+      "name": "Prepare matrix",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [280, 120]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": { "main": [[{ "node": "Score candidate cases", "type": "main", "index": 0 }]] },
+    "Score candidate cases": { "main": [[{ "node": "Prepare matrix", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Europe/Paris" },
+  "versionId": "cas-lab-multi-cas-matrice-v1",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}

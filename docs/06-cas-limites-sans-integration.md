@@ -83,10 +83,12 @@ Si navigateur automatisé :
 - **Graphify** : cartographier un dossier complexe de code, docs, PDFs, schémas ou médias avant modification.
 - **Skill dédiée** : capturer une méthode répétée avec déclencheur, limites, références et exemples.
 
+Fiche dédiée : [10-ressources-agentiques-externes.md](10-ressources-agentiques-externes.md).
+
 Sources :
 
 - HTTP Request n8n : https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/
 - Browserless avec n8n : https://docs.browserless.io/ai-integrations/n8n
 - CLI-Anything : https://github.com/HKUDS/CLI-Anything
-- Graphify : https://github.com/safishamsi/graphify
+- Graphify : https://github.com/Graphify-Labs/graphify
 - Writing great skills : https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-great-skills

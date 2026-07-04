@@ -1,0 +1,4 @@
+interface:
+  display_name: "CLI-Anything"
+  short_description: "Pointer vers CLI-Anything"
+  default_prompt: "Utilise $cli-anything pour décider si CLI-Anything convient et suivre le pointeur amont."

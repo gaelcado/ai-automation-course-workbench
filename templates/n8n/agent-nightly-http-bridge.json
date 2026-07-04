@@ -1,0 +1,109 @@
+{
+  "id": "agent-nightly-http-bridge",
+  "name": "Agent nightly - HTTP bridge",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Template pedagogique. n8n appelle un endpoint prive qui lance l'agent cote serveur. Gardez le bridge sur reseau prive, avec auth, timeout et logs. Ne l'exposez pas publiquement sans proxy et controle d'acces.",
+        "height": 180,
+        "width": 360
+      },
+      "id": "39cead75-40da-4ef1-8fc1-2f0e6ab8e4cd",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 2 * * *"
+            }
+          ]
+        }
+      },
+      "id": "b78d5450-3123-476e-ac2d-744efb6b52f9",
+      "name": "Every night at 02:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -280,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/run-agent",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"harness\":\"codex\",\"projectDir\":\"/srv/atelier/projet\",\"prompt\":\"Analyse ce depot en lecture seule. Retourne les risques, les tests manquants et les prochaines actions. Ne modifie aucun fichier.\",\"mode\":\"read-only\"}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "22a4b359-3329-4d0f-97e0-f91bd0b57b14",
+      "name": "Call private agent bridge",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\nreturn [{\n  json: {\n    ok: response.ok === true || response.status === 'ok',\n    harness: response.harness || 'codex',\n    runId: response.runId || response.id || null,\n    logPath: response.logPath || null,\n    summary: response.summary || response.message || 'Bridge called. Review the bridge logs before any external action.',\n    finishedAt: new Date().toISOString(),\n    nextStep: 'Notify a human reviewer with runId/logPath and keep workflow inactive until tested.'\n  }\n}];"
+      },
+      "id": "909d7fcb-bac0-43a0-bdd7-72f732b71de4",
+      "name": "Prepare review summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        120
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every night at 02:30": {
+      "main": [
+        [
+          {
+            "node": "Call private agent bridge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call private agent bridge": {
+      "main": [
+        [
+          {
+            "node": "Prepare review summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "versionId": "8bf2a715-e8d7-4c8f-9c18-000000000002",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

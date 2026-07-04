@@ -53,8 +53,8 @@ Pour un dépôt public propre :
 - `USER.md` reste ignoré.
 - `.context-local/` et `.sessions-local/` restent ignorés.
 - Les exports temporaires, logs et `.env*` restent hors git.
-- Les docs publiques décrivent des chemins génériques, pas des cas apprenants.
-- Les livrables formateur et cas spécifiques restent hors du dépôt public.
+- Les docs publiques décrivent des chemins génériques, pas des cas propres à un apprenant.
+- Les supports privés et cas spécifiques aux apprenants restent hors du dépôt public.
 
 Pour un utilisateur qui veut repartir de zéro :
 

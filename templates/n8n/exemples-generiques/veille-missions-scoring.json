@@ -1,0 +1,56 @@
+{
+  "id": "cas-veille-missions-scoring",
+  "name": "Exemple - Veille missions scoring",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Template mock/local. Remplacer les annonces fictives par CSV, Sheet ou source autorisee. Attention aux CGU des sites d annonces et au scraping.",
+        "height": 180,
+        "width": 360
+      },
+      "id": "d6fd3c03-2487-4542-8399-f9fd6dd1f6e1",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-720, -80]
+    },
+    {
+      "parameters": {},
+      "id": "0aa5e09a-4bd1-47ed-a9b1-871fd56db4a6",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-280, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const profile = { skills: ['automation', 'n8n', 'python', 'crm'], remote: true, minDayRate: 550 };\nconst ads = [\n  { id: 'job-001', title: 'Consultant automatisation CRM', skills: ['automation', 'crm', 'n8n'], remote: true, dayRate: 650, url: 'https://example.invalid/job-001' },\n  { id: 'job-002', title: 'Developpeur front mission courte', skills: ['react'], remote: true, dayRate: 500, url: 'https://example.invalid/job-002' },\n  { id: 'job-001-copy', title: 'Consultant automatisation CRM', skills: ['automation', 'crm', 'n8n'], remote: true, dayRate: 650, url: 'https://example.invalid/job-001' },\n  { id: 'job-003', title: 'Data automation Python', skills: ['python', 'automation'], remote: false, dayRate: 700, url: 'https://example.invalid/job-003' }\n];\nconst seen = new Set();\nreturn ads.filter(ad => {\n  const key = `${ad.title}|${ad.url}`;\n  if (seen.has(key)) return false;\n  seen.add(key);\n  return true;\n}).map(ad => {\n  const matchedSkills = ad.skills.filter(skill => profile.skills.includes(skill));\n  const score = matchedSkills.length * 25 + (ad.remote === profile.remote ? 15 : 0) + (ad.dayRate >= profile.minDayRate ? 10 : 0);\n  return { json: { ...ad, matchedSkills, score, decision: score >= 60 ? 'a_revoir' : 'ignorer', explanation: `${matchedSkills.length} competences utiles, remote=${ad.remote}, tjm=${ad.dayRate}` } };\n});"
+      },
+      "id": "05a2a0d4-5e85-4cdb-b7f4-55499c728f3c",
+      "name": "Mock ads to scores",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ads = $input.all().map(item => item.json).sort((a, b) => b.score - a.score);\nreturn [{ json: {\n  reportType: 'mission_watch_mock',\n  generatedAt: new Date().toISOString(),\n  totalAfterDedup: ads.length,\n  topMatches: ads.filter(ad => ad.decision === 'a_revoir').slice(0, 5),\n  ignored: ads.filter(ad => ad.decision !== 'a_revoir').map(ad => ({ id: ad.id, score: ad.score, reason: ad.explanation })),\n  validation: 'Verifier les annonces et adapter CV/lettre manuellement avant contact.'\n}}];"
+      },
+      "id": "e378a068-c7c3-4d89-bf67-18ccf168d16c",
+      "name": "Prepare digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [280, 120]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": { "main": [[{ "node": "Mock ads to scores", "type": "main", "index": 0 }]] },
+    "Mock ads to scores": { "main": [[{ "node": "Prepare digest", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Europe/Paris" },
+  "versionId": "cas-veille-missions-scoring-v1",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}

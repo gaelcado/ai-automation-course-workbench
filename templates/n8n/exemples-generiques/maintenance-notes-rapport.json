@@ -1,0 +1,60 @@
+{
+  "id": "cas-maintenance-notes-rapport",
+  "name": "Exemple - Maintenance notes vers rapport",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Template mock/local. Remplacer ensuite les notes fictives par un formulaire, un fichier ou une source controlee. Ne pas connecter WhatsApp, Outlook ou Airtable avant validation humaine.",
+        "height": 180,
+        "width": 360
+      },
+      "id": "84c26ce8-4203-43bd-b245-1ca75f8c4f01",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-720, -80]
+    },
+    {
+      "parameters": {},
+      "id": "dbe74d2a-ae75-4358-9984-a0cd6cba73f8",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-280, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const notes = [\n  { source: 'note_telephone', text: 'Fuite sous evier logement A12, locataire disponible demain matin.', due: 'tomorrow', safety: false },\n  { source: 'message', text: 'Chaudiere B04 en defaut, pas d eau chaude depuis hier.', due: 'today', safety: true },\n  { source: 'email', text: 'Peinture cage escalier a reprendre, non urgent.', due: 'next_week', safety: false }\n];\nreturn notes.map((note, index) => {\n  const urgent = note.due === 'today' || note.safety;\n  return {\n    json: {\n      id: `maint-${index + 1}`,\n      source: note.source,\n      originalText: note.text,\n      task: note.text.split(',')[0],\n      priority: urgent ? 'haute' : note.due === 'tomorrow' ? 'moyenne' : 'basse',\n      needsHumanValidation: note.safety,\n      suggestedNextAction: urgent ? 'Appeler prestataire et confirmer au locataire' : 'Ajouter au tableau de suivi',\n      logReason: urgent ? 'urgence ou securite detectee' : 'demande planifiable'\n    }\n  };\n});"
+      },
+      "id": "07a65d77-eb89-49b1-8951-c2a18e317f7b",
+      "name": "Mock notes to tasks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const tasks = $input.all().map(item => item.json);\nconst high = tasks.filter(task => task.priority === 'haute');\nreturn [{ json: {\n  reportType: 'maintenance_daily_mock',\n  generatedAt: new Date().toISOString(),\n  taskCount: tasks.length,\n  highPriorityCount: high.length,\n  tasks,\n  draftReport: `A traiter en priorite: ${high.map(task => task.id).join(', ') || 'aucune urgence'}. Total taches: ${tasks.length}.`,\n  validation: 'Relire avant envoi a un prestataire ou a un locataire.'\n}}];"
+      },
+      "id": "a13b8ee1-95bd-4215-9961-8665ef4c13da",
+      "name": "Prepare report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [280, 120]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": {
+      "main": [[{ "node": "Mock notes to tasks", "type": "main", "index": 0 }]]
+    },
+    "Mock notes to tasks": {
+      "main": [[{ "node": "Prepare report", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Europe/Paris" },
+  "versionId": "cas-maintenance-notes-rapport-v1",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}
